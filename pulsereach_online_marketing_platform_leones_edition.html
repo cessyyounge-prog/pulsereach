@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseReach — Growth &amp; AI Marketing Platform in Sierra Leonean Leones (SLE)</title>
+  <!-- Editorial & UI Typography: Fraunces & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Fraunces', 'serif'],
+          },
+          colors: {
+            canvas: '#FAF8F5',
+            surface: '#FFFFFF',
+            ink: '#18181B',
+            amberforge: {
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              500: '#D97706',
+              600: '#B45309',
+              700: '#92400E',
+            },
+            coral: {
+              500: '#EA580C',
+              600: '#C2410C',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-canvas text-ink antialiased selection:bg-amber-600 selection:text-white">
+
+  <!-- Toast Notification Banner (No alert() used) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
+    <div class="flex items-center gap-3 bg-stone-900 text-stone-50 px-5 py-3.5 rounded-2xl shadow-2xl border border-stone-700 text-sm font-medium">
+      <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+      <span id="toast-message">Action completed!</span>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       1. EDITORIAL TOP BAR & NAVIGATION
+       ====================================================================== -->
+  <header class="sticky top-0 z-40 bg-canvas/90 backdrop-blur-md border-b border-stone-200/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-600 to-orange-600 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span class="font-serif font-extrabold text-xl tracking-tight text-stone-900">
+              Pulse<span class="text-amber-700">Reach</span>
+            </span>
+            <span class="hidden sm:inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200">
+              SLE
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-600">
+          <a href="#features" class="hover:text-amber-700 transition">Features</a>
+          <a href="#roi-calculator" class="hover:text-amber-700 transition">ROI Calculator</a>
+          <a href="#pricing" class="hover:text-amber-700 transition">Pricing</a>
+          <a href="#case-studies" class="hover:text-amber-700 transition">Case Studies</a>
+        </nav>
+
+        <!-- Desktop CTA & Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <a href="#pricing" class="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-stone-700 hover:text-amber-700 transition">
+            View Plans
+          </a>
+          <a href="#hero-audit" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-amber-700 hover:bg-orange-700 shadow-sm transition">
+            Free Audit
+          </a>
+
+          <!-- Mobile Hamburger Toggle -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle navigation menu"
+            class="md:hidden p-2.5 rounded-xl text-stone-700 hover:bg-stone-200/70 focus:outline-none focus:ring-2 focus:ring-amber-600"
+          >
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-stone-200 px-4 pt-2 pb-5 space-y-2">
+      <a href="#features" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-stone-700 hover:bg-amber-50 hover:text-amber-800">Features</a>
+      <a href="#roi-calculator" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-stone-700 hover:bg-amber-50 hover:text-amber-800">ROI Calculator</a>
+      <a href="#pricing" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-stone-700 hover:bg-amber-50 hover:text-amber-800">Pricing</a>
+      <a href="#case-studies" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-stone-700 hover:bg-amber-50 hover:text-amber-800">Case Studies</a>
+      <div class="pt-2">
+        <a href="#hero-audit" class="mobile-nav-link block w-full text-center px-5 py-3 rounded-xl text-sm font-semibold text-white bg-amber-700 hover:bg-orange-700">
+          Get Free Growth Audit
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       2. ASYMMETRIC SPLIT HERO + INTERACTIVE CAMPAIGN CARD (IN LEONES)
+       ====================================================================== -->
+  <section id="hero-audit" class="pt-12 pb-20 sm:pt-20 sm:pb-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+        <!-- Left Editorial Column -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100/90 border border-amber-300/80 text-amber-900 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-orange-600"></span>
+            <span>Built for Freetown &amp; Pan-Sierra Leone Growth Teams • All figures in Le (SLE)</span>
+          </div>
+
+          <h1 class="font-serif font-extrabold text-4xl sm:text-5xl lg:text-[3.4rem] tracking-tight text-stone-900 leading-[1.08]">
+            Turn every <span class="text-orange-700 italic">Leone</span> of ad spend into measurable sales.
+          </h1>
+
+          <p class="text-base sm:text-lg text-stone-600 leading-relaxed max-w-xl">
+            PulseReach unifies your social ads, search campaigns, and WhatsApp/SMS &amp; email follow-ups in one calm workspace—automatically shifting budget toward audiences that convert.
+          </p>
+
+          <!-- Free Audit Capture Form -->
+          <form id="audit-form" class="pt-1 max-w-lg">
+            <div class="flex flex-col sm:flex-row gap-2.5 p-2 bg-white rounded-2xl shadow-lg shadow-stone-200/80 border border-stone-200">
+              <input
+                id="audit-email"
+                type="email"
+                required
+                placeholder="Enter your business email..."
+                class="flex-1 px-4 py-3 text-sm text-stone-900 placeholder-stone-400 bg-transparent focus:outline-none"
+              />
+              <button
+                type="submit"
+                class="px-6 py-3 rounded-xl text-sm font-semibold text-white bg-amber-700 hover:bg-orange-700 shadow-sm transition cursor-pointer whitespace-nowrap"
+              >
+                Get Free Audit
+              </button>
+            </div>
+            <p class="text-xs text-stone-500 mt-2.5 flex flex-wrap items-center gap-4">
+              <span>✓ 14-day free trial</span>
+              <span>✓ Mobile Money &amp; card friendly</span>
+              <span>✓ Setup in 5 minutes</span>
+            </p>
+          </form>
+
+          <!-- Local & Regional Brand Strip -->
+          <div class="pt-4 border-t border-stone-200">
+            <p class="text-xs font-semibold uppercase tracking-wider text-stone-400 mb-3">
+              Trusted by modern businesses across Sierra Leone
+            </p>
+            <div class="flex flex-wrap items-center gap-6 text-stone-500 font-serif font-bold text-base">
+              <span class="hover:text-stone-900 transition">LumleyRoast</span>
+              <span class="hover:text-stone-900 transition">FreetownPay</span>
+              <span class="hover:text-stone-900 transition">SaloneFresh</span>
+              <span class="hover:text-stone-900 transition">BoLogistics</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Live Campaign Telemetry Card -->
+        <div class="lg:col-span-6">
+          <div class="bg-stone-900 text-stone-50 rounded-3xl p-6 sm:p-7 shadow-2xl border border-stone-800">
+            <!-- Header & Channel Switcher -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-stone-800">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Live Campaign Feed</span>
+                </div>
+                <h2 id="channel-title" class="font-serif font-bold text-lg text-white mt-0.5">
+                  Paid Social Attribution
+                </h2>
+              </div>
+
+              <div class="inline-flex bg-stone-800 p-1 rounded-xl border border-stone-700 text-xs font-semibold">
+                <button
+                  type="button"
+                  data-channel="social"
+                  class="channel-btn px-3 py-1.5 rounded-lg bg-amber-600 text-white shadow-sm transition cursor-pointer"
+                >
+                  Social
+                </button>
+                <button
+                  type="button"
+                  data-channel="search"
+                  class="channel-btn px-3 py-1.5 rounded-lg text-stone-300 hover:text-white transition cursor-pointer"
+                >
+                  Search
+                </button>
+                <button
+                  type="button"
+                  data-channel="messaging"
+                  class="channel-btn px-3 py-1.5 rounded-lg text-stone-300 hover:text-white transition cursor-pointer"
+                >
+                  SMS &amp; Email
+                </button>
+              </div>
+            </div>
+
+            <!-- 3 Key Metrics -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 my-6">
+              <div class="bg-stone-800/80 border border-stone-700/80 rounded-2xl p-4">
+                <span class="text-xs text-stone-400 block">Blended ROAS</span>
+                <div class="mt-1">
+                  <span id="metric-roas" class="font-serif font-extrabold text-2xl sm:text-3xl text-white">4.8x</span>
+                </div>
+                <span id="metric-roas-delta" class="inline-block text-[11px] font-semibold text-amber-400 mt-1">
+                  +24.5% vs last wk
+                </span>
+              </div>
+
+              <div class="bg-stone-800/80 border border-stone-700/80 rounded-2xl p-4">
+                <span class="text-xs text-stone-400 block">Avg. CTR</span>
+                <div class="mt-1">
+                  <span id="metric-ctr" class="font-serif font-extrabold text-2xl sm:text-3xl text-white">3.92%</span>
+                </div>
+                <span id="metric-ctr-delta" class="inline-block text-[11px] font-semibold text-amber-400 mt-1">
+                  +0.84% lift
+                </span>
+              </div>
+
+              <div class="bg-stone-800/80 border border-stone-700/80 rounded-2xl p-4">
+                <span class="text-xs text-stone-400 block">Conv. Lift</span>
+                <div class="mt-1">
+                  <span id="metric-conv" class="font-serif font-extrabold text-2xl sm:text-3xl text-orange-400">+38%</span>
+                </div>
+                <span class="inline-block text-[11px] font-semibold text-stone-300 mt-1">
+                  Auto-Bid Active
+                </span>
+              </div>
+            </div>
+
+            <!-- 7-Day Attributed Revenue Bar Chart (in Leones) -->
+            <div class="bg-stone-800/50 border border-stone-800 rounded-2xl p-4">
+              <div class="flex items-center justify-between text-xs text-stone-400 mb-3">
+                <span>7-Day Attributed Revenue</span>
+                <span id="metric-rev-total" class="font-semibold text-white">Le 148,500 / wk</span>
+              </div>
+              <div class="grid grid-cols-7 gap-2 items-end h-28 pt-2">
+                <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                  <div id="bar-0" class="w-full bg-amber-500/75 rounded-t-lg transition-all duration-500" style="height: 48%"></div>
+                  <span class="text-[10px] text-stone-400">Mon</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                  <div id="bar-1" class="w-full bg-amber-500/85 rounded-t-lg transition-all duration-500" style="height: 62%"></div>
+                  <span class="text-[10px] text-stone-400">Tue</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                  <div id="bar-2" class="w-full bg-amber-500/85 rounded-t-lg transition-all duration-500" style="height: 55%"></div>
+                  <span class="text-[10px] text-stone-400">Wed</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                  <div id="bar-3" class="w-full bg-amber-600 rounded-t-lg transition-all duration-500" style="height: 74%"></div>
+                  <span class="text-[10px] text-stone-400">Thu</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                  <div id="bar-4" class="w-full bg-orange-500 rounded-t-lg transition-all duration-500" style="height: 82%"></div>
+                  <span class="text-[10px] text-stone-400">Fri</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                  <div id="bar-5" class="w-full bg-orange-600 rounded-t-lg transition-all duration-500" style="height: 91%"></div>
+                  <span class="text-[10px] text-stone-400">Sat</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                  <div id="bar-6" class="w-full bg-amber-400 rounded-t-lg transition-all duration-500" style="height: 100%"></div>
+                  <span class="text-[10px] text-amber-400 font-semibold">Sun</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- AI Rule Insight Footer -->
+            <div class="mt-4 flex items-center justify-between gap-2 text-xs bg-amber-950/70 border border-amber-500/30 rounded-xl px-3.5 py-2.5 text-amber-100">
+              <span id="ai-insight-text">✨ AI Auto-Rule: Shifted +Le 1,200 to Freetown Lookalike Set (4.8x ROAS).</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       3. CORE FEATURES GRID
+       ====================================================================== -->
+  <section id="features" class="py-20 sm:py-24 bg-white border-y border-stone-200/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-700">Platform Capabilities</span>
+        <h2 class="font-serif font-extrabold text-3xl sm:text-4xl text-stone-900 mt-2">
+          Everything you need to scale acquisition without wasted spend
+        </h2>
+        <p class="text-stone-600 mt-4 text-base sm:text-lg">
+          Keep budgets disciplined across mobile, social, and search with four focused growth tools.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Feature 1 -->
+        <div class="p-7 rounded-2xl bg-canvas border border-stone-200/90 hover:border-amber-400 hover:shadow-lg transition group">
+          <div class="w-12 h-12 rounded-xl bg-amber-700 text-white flex items-center justify-center mb-5 group-hover:scale-105 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3 class="font-serif font-bold text-lg text-stone-900">AI Budget Guardrails</h3>
+          <p class="text-sm text-stone-600 mt-2.5 leading-relaxed">
+            Automatically pause high-cost ad sets when CPA exceeds your Leone target and route funds to top-performing campaigns.
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="p-7 rounded-2xl bg-canvas border border-stone-200/90 hover:border-amber-400 hover:shadow-lg transition group">
+          <div class="w-12 h-12 rounded-xl bg-orange-600 text-white flex items-center justify-center mb-5 group-hover:scale-105 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+          </div>
+          <h3 class="font-serif font-bold text-lg text-stone-900">Multi-Channel Analytics</h3>
+          <p class="text-sm text-stone-600 mt-2.5 leading-relaxed">
+            Track social, search, and messaging conversions side by side in Leones with lightweight pages built for variable mobile data.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="p-7 rounded-2xl bg-canvas border border-stone-200/90 hover:border-amber-400 hover:shadow-lg transition group">
+          <div class="w-12 h-12 rounded-xl bg-stone-800 text-white flex items-center justify-center mb-5 group-hover:scale-105 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h3 class="font-serif font-bold text-lg text-stone-900">Audience Segmentation</h3>
+          <p class="text-sm text-stone-600 mt-2.5 leading-relaxed">
+            Group repeat buyers, district-level leads, and cart abandoners so follow-up offers stay relevant and high-converting.
+          </p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="p-7 rounded-2xl bg-canvas border border-stone-200/90 hover:border-amber-400 hover:shadow-lg transition group">
+          <div class="w-12 h-12 rounded-xl bg-amber-600 text-white flex items-center justify-center mb-5 group-hover:scale-105 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
+            </svg>
+          </div>
+          <h3 class="font-serif font-bold text-lg text-stone-900">A/B Landing Pages</h3>
+          <p class="text-sm text-stone-600 mt-2.5 leading-relaxed">
+            Publish fast-loading campaign pages with direct order and inquiry capture, automatically routing traffic to the winning variant.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       4. INTERACTIVE ROI CALCULATOR (SIERRA LEONEAN LEONES — SLE)
+       ====================================================================== -->
+  <section id="roi-calculator" class="py-20 sm:py-24 bg-canvas">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-700">Interactive ROI Estimator (SLE)</span>
+        <h2 class="font-serif font-extrabold text-3xl sm:text-4xl text-stone-900 mt-2">
+          Model your monthly Leone revenue lift
+        </h2>
+        <p class="text-stone-600 mt-3 text-base">
+          Slide your monthly ad budget in Leones and baseline conversion rate to preview projected growth.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-xl border border-stone-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <!-- Controls Column -->
+        <div class="lg:col-span-7 p-6 sm:p-10 space-y-8">
+          <!-- Slider 1: Monthly Ad Spend in Leones -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label for="spend-slider" class="text-sm font-semibold text-stone-700">
+                Monthly Paid Ad Spend (Le)
+              </label>
+              <span id="spend-display" class="font-serif font-extrabold text-xl text-amber-700">
+                Le 25,000
+              </span>
+            </div>
+            <input
+              id="spend-slider"
+              type="range"
+              min="2500"
+              max="250000"
+              step="2500"
+              value="25000"
+              class="w-full h-2.5 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-amber-700"
+            />
+            <div class="flex justify-between text-xs text-stone-400 mt-1.5">
+              <span>Le 2,500/mo</span>
+              <span>Le 125,000/mo</span>
+              <span>Le 250,000/mo</span>
+            </div>
+          </div>
+
+          <!-- Slider 2: Baseline Conversion Rate -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label for="conv-slider" class="text-sm font-semibold text-stone-700">
+                Current Landing Page Conversion Rate
+              </label>
+              <span id="conv-display" class="font-serif font-extrabold text-xl text-amber-700">
+                2.5%
+              </span>
+            </div>
+            <input
+              id="conv-slider"
+              type="range"
+              min="0.5"
+              max="8.0"
+              step="0.1"
+              value="2.5"
+              class="w-full h-2.5 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-amber-700"
+            />
+            <div class="flex justify-between text-xs text-stone-400 mt-1.5">
+              <span>0.5%</span>
+              <span>4.0%</span>
+              <span>8.0%</span>
+            </div>
+          </div>
+
+          <!-- Model Assumptions -->
+          <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/80 text-xs text-stone-700 leading-relaxed">
+            <strong class="text-stone-900">Benchmark assumptions (SLE):</strong> Models a <strong>+34%</strong> conversion lift from automated bid pacing and A/B landing page routing, based on an estimated <strong>Le 18</strong> average cost per click and <strong>Le 650</strong> average customer order/lead value.
+          </div>
+        </div>
+
+        <!-- Output Projection Column -->
+        <div class="lg:col-span-5 bg-stone-900 text-stone-50 p-6 sm:p-10 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">
+              Projected Monthly Impact (SLE)
+            </span>
+            <div class="mt-4">
+              <span class="text-sm text-stone-400 block">Estimated Monthly Revenue Lift</span>
+              <div id="projected-lift" class="font-serif font-extrabold text-3xl sm:text-4xl text-amber-400 mt-1">
+                +Le 11,830
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 mt-8 pt-6 border-t border-stone-800">
+              <div>
+                <span class="text-xs text-stone-400 block">New Monthly Leads</span>
+                <span id="projected-leads" class="font-serif font-bold text-2xl text-white mt-1 block">
+                  46 leads
+                </span>
+                <span id="leads-delta" class="text-xs text-amber-400">+12 extra/mo</span>
+              </div>
+              <div>
+                <span class="text-xs text-stone-400 block">Projected ROAS</span>
+                <span id="projected-roas" class="font-serif font-bold text-2xl text-white mt-1 block">
+                  1.86x
+                </span>
+                <span class="text-xs text-stone-300">After AI lift</span>
+              </div>
+            </div>
+          </div>
+
+          <a
+            href="#pricing"
+            class="mt-8 w-full inline-flex items-center justify-center px-6 py-3.5 rounded-xl text-sm font-semibold text-stone-900 bg-amber-400 hover:bg-amber-300 transition shadow-lg"
+          >
+            See Plans in Leones →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       5. 3-TIER PRICING SECTION IN LEONES (MONTHLY / ANNUAL 20% OFF)
+       ====================================================================== -->
+  <section id="pricing" class="py-20 sm:py-24 bg-white border-t border-stone-200/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-700">Transparent Pricing (SLE)</span>
+        <h2 class="font-serif font-extrabold text-3xl sm:text-4xl text-stone-900 mt-2">
+          Simple plans priced in Sierra Leonean Leones
+        </h2>
+        <p class="text-stone-600 mt-3 text-base">
+          Start with a 14-day free trial. Switch between monthly and annual billing anytime.
+        </p>
+
+        <!-- Monthly / Annual Toggle -->
+        <div class="mt-7 inline-flex items-center gap-2 bg-stone-100 p-1.5 rounded-2xl border border-stone-200">
+          <button
+            id="bill-monthly-btn"
+            type="button"
+            class="px-4 py-2 rounded-xl text-sm font-semibold bg-white text-stone-900 shadow-sm transition cursor-pointer"
+          >
+            Monthly
+          </button>
+          <button
+            id="bill-annual-btn"
+            type="button"
+            class="px-4 py-2 rounded-xl text-sm font-semibold text-stone-600 hover:text-stone-900 transition cursor-pointer flex items-center gap-2"
+          >
+            <span>Annual</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">
+              Save 20%
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Pricing Tiers -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+        <!-- Tier 1: Starter -->
+        <div class="rounded-3xl border border-stone-200 bg-canvas p-8 flex flex-col justify-between">
+          <div>
+            <h3 class="font-serif font-bold text-xl text-stone-900">Starter</h3>
+            <p class="text-sm text-stone-500 mt-1">For small shops &amp; growing local campaigns.</p>
+            <div class="mt-6 flex items-baseline gap-1.5">
+              <span class="price-amount font-serif font-extrabold text-4xl text-stone-900" data-monthly="850" data-annual="680">Le 850</span>
+              <span class="text-sm text-stone-500">/month</span>
+            </div>
+            <p class="billing-subtext text-xs text-stone-400 mt-1">Billed monthly in Leones (SLE)</p>
+
+            <ul class="mt-7 space-y-3.5 text-sm text-stone-600">
+              <li class="flex items-center gap-2.5"><span class="text-amber-700 font-bold">✓</span> Up to Le 30,000/mo tracked ad spend</li>
+              <li class="flex items-center gap-2.5"><span class="text-amber-700 font-bold">✓</span> 3 connected social &amp; messaging channels</li>
+              <li class="flex items-center gap-2.5"><span class="text-amber-700 font-bold">✓</span> 5 active A/B landing pages</li>
+              <li class="flex items-center gap-2.5"><span class="text-amber-700 font-bold">✓</span> Daily automated ROAS summaries</li>
+            </ul>
+          </div>
+
+          <button
+            type="button"
+            data-plan="Starter"
+            class="select-plan-btn mt-8 w-full py-3 px-5 rounded-xl text-sm font-semibold border border-stone-300 bg-white text-stone-900 hover:bg-stone-100 transition cursor-pointer"
+          >
+            Start 14-Day Free Trial
+          </button>
+        </div>
+
+        <!-- Tier 2: Growth (Most Popular) -->
+        <div class="rounded-3xl border-2 border-amber-700 bg-white p-8 shadow-2xl shadow-amber-900/10 relative flex flex-col justify-between">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-amber-700 text-white text-xs font-bold uppercase tracking-wider px-4 py-1 rounded-full shadow">
+            Most Popular
+          </div>
+
+          <div>
+            <h3 class="font-serif font-bold text-xl text-stone-900">Growth</h3>
+            <p class="text-sm text-stone-500 mt-1">For scaling brands automating bids &amp; funnels.</p>
+            <div class="mt-6 flex items-baseline gap-1.5">
+              <span class="price-amount font-serif font-extrabold text-4xl text-stone-900" data-monthly="2,100" data-annual="1,680">Le 2,100</span>
+              <span class="text-sm text-stone-500">/month</span>
+            </div>
+            <p class="billing-subtext text-xs text-stone-400 mt-1">Billed monthly in Leones (SLE)</p>
+
+            <ul class="mt-7 space-y-3.5 text-sm text-stone-700">
+              <li class="flex items-center gap-2.5"><span class="text-amber-700 font-bold">✓</span> Up to Le 150,000/mo tracked ad spend</li>
+              <li class="flex items-center gap-2.5"><span class="text-amber-700 font-bold">✓</span> Unlimited channels &amp; conversion tracking</li>
+              <li class="flex items-center gap-2.5"><span class="text-amber-700 font-bold">✓</span> AI Autonomous Budget Guardrails</li>
+              <li class="flex items-center gap-2.5"><span class="text-amber-700 font-bold">✓</span> Unlimited A/B landing pages</li>
+              <li class="flex items-center gap-2.5"><span class="text-amber-700 font-bold">✓</span> High-value customer cohort sync</li>
+            </ul>
+          </div>
+
+          <button
+            type="button"
+            data-plan="Growth"
+            class="select-plan-btn mt-8 w-full py-3.5 px-5 rounded-xl text-sm font-semibold bg-amber-700 hover:bg-orange-700 text-white shadow-md transition cursor-pointer"
+          >
+            Start 14-Day Free Trial
+          </button>
+        </div>
+
+        <!-- Tier 3: Scale -->
+        <div class="rounded-3xl border border-stone-200 bg-canvas p-8 flex flex-col justify-between">
+          <div>
+            <h3 class="font-serif font-bold text-xl text-stone-900">Scale</h3>
+            <p class="text-sm text-stone-500 mt-1">For multi-branch enterprises &amp; agencies.</p>
+            <div class="mt-6 flex items-baseline gap-1.5">
+              <span class="price-amount font-serif font-extrabold text-4xl text-stone-900" data-monthly="4,800" data-annual="3,840">Le 4,800</span>
+              <span class="text-sm text-stone-500">/month</span>
+            </div>
+            <p class="billing-subtext text-xs text-stone-400 mt-1">Billed monthly in Leones (SLE)</p>
+
+            <ul class="mt-7 space-y-3.5 text-sm text-stone-600">
+              <li class="flex items-center gap-2.5"><span class="text-amber-700 font-bold">✓</span> Unlimited tracked ad spend</li>
+              <li class="flex items-center gap-2.5"><span class="text-amber-700 font-bold">✓</span> Multi-touch attribution across branches</li>
+              <li class="flex items-center gap-2.5"><span class="text-amber-700 font-bold">✓</span> 10 team seats &amp; role permissions</li>
+              <li class="flex items-center gap-2.5"><span class="text-amber-700 font-bold">✓</span> Scheduled CSV &amp; ledger exports</li>
+              <li class="flex items-center gap-2.5"><span class="text-amber-700 font-bold">✓</span> Dedicated growth onboarding support</li>
+            </ul>
+          </div>
+
+          <button
+            type="button"
+            data-plan="Scale"
+            class="select-plan-btn mt-8 w-full py-3 px-5 rounded-xl text-sm font-semibold border border-stone-300 bg-white text-stone-900 hover:bg-stone-100 transition cursor-pointer"
+          >
+            Book Scale Demo
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       6. CUSTOMER TESTIMONIALS & CASE STUDIES (IN LEONES)
+       ====================================================================== -->
+  <section id="case-studies" class="py-20 sm:py-24 bg-stone-900 text-stone-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Verified Case Studies</span>
+          <h2 class="font-serif font-extrabold text-3xl sm:text-4xl text-white mt-2">
+            Real campaigns. Measurable Leone lift.
+          </h2>
+        </div>
+        <p class="text-stone-400 text-sm max-w-md">
+          How retail, fintech, and service teams reduce wasted clicks and turn campaign traffic into repeat orders.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Case Study 1 -->
+        <article class="bg-stone-800/80 border border-stone-700/80 rounded-3xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="inline-block px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 font-serif font-bold text-sm mb-5">
+              +Le 24,500 / mo Net Lift
+            </div>
+            <p class="text-stone-200 text-sm sm:text-base leading-relaxed">
+              “PulseReach caught low-converting ad sets within days and shifted our Freetown promo budget toward audiences placing repeat orders.”
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-stone-700/70 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-amber-700 flex items-center justify-center font-bold text-sm text-white">
+              AK
+            </div>
+            <div>
+              <div class="font-semibold text-sm text-white">Aminata Kamara</div>
+              <div class="text-xs text-stone-400">Growth Lead, LumleyRoast</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case Study 2 -->
+        <article class="bg-stone-800/80 border border-stone-700/80 rounded-3xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="inline-block px-3 py-1 rounded-full bg-orange-500/20 border border-orange-500/30 text-orange-300 font-serif font-bold text-sm mb-5">
+              -29% Cost Per Lead
+            </div>
+            <p class="text-stone-200 text-sm sm:text-base leading-relaxed">
+              “Pairing fast A/B landing pages with clear SMS &amp; WhatsApp follow-ups boosted verified sign-ups without raising our monthly spend.”
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-stone-700/70 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-orange-600 flex items-center justify-center font-bold text-sm text-white">
+              SC
+            </div>
+            <div>
+              <div class="font-semibold text-sm text-white">Samuel Conteh</div>
+              <div class="text-xs text-stone-400">Head of Acquisition, FreetownPay</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case Study 3 -->
+        <article class="bg-stone-800/80 border border-stone-700/80 rounded-3xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-200 font-serif font-bold text-sm mb-5">
+              12 hrs/wk Saved
+            </div>
+            <p class="text-stone-200 text-sm sm:text-base leading-relaxed">
+              “Having campaign spend, conversion lift, and weekly reports unified in Leones makes budget reviews clear for our entire team.”
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-stone-700/70 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-stone-600 flex items-center justify-center font-bold text-sm text-white">
+              FS
+            </div>
+            <div>
+              <div class="font-semibold text-sm text-white">Fatmata Sesay</div>
+              <div class="text-xs text-stone-400">Marketing Manager, SaloneFresh</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       7. FOOTER WITH NEWSLETTER SIGNUP
+       ====================================================================== -->
+  <footer class="bg-stone-950 text-stone-400 border-t border-stone-800 pt-16 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-stone-800">
+        <!-- Brand & Newsletter -->
+        <div class="md:col-span-5 space-y-4">
+          <a href="#" class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-amber-700 flex items-center justify-center text-white">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <span class="font-serif font-extrabold text-lg text-white">
+              Pulse<span class="text-amber-400">Reach</span>
+            </span>
+          </a>
+          <p class="text-sm text-stone-400 max-w-sm leading-relaxed">
+            Practical growth notes, campaign benchmarks, and conversion tips delivered every week.
+          </p>
+          <form id="newsletter-form" class="flex gap-2 max-w-sm pt-1">
+            <input
+              id="newsletter-email"
+              type="email"
+              required
+              placeholder="you@company.sl"
+              class="flex-1 px-3.5 py-2.5 rounded-xl bg-stone-900 border border-stone-800 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-amber-500"
+            />
+            <button
+              type="submit"
+              class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-amber-700 hover:bg-orange-700 text-white transition cursor-pointer"
+            >
+              Subscribe
+            </button>
+          </form>
+        </div>
+
+        <!-- Footer Links -->
+        <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 text-sm">
+          <div>
+            <h4 class="font-semibold text-white mb-3.5">Platform</h4>
+            <ul class="space-y-2.5">
+              <li><a href="#features" class="hover:text-white transition">AI Budget Guardrails</a></li>
+              <li><a href="#features" class="hover:text-white transition">Multi-Channel Analytics</a></li>
+              <li><a href="#features" class="hover:text-white transition">Audience Segmentation</a></li>
+              <li><a href="#features" class="hover:text-white transition">A/B Landing Pages</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold text-white mb-3.5">Tools &amp; Proof</h4>
+            <ul class="space-y-2.5">
+              <li><a href="#roi-calculator" class="hover:text-white transition">Leone ROI Calculator</a></li>
+              <li><a href="#case-studies" class="hover:text-white transition">Case Studies</a></li>
+              <li><a href="#pricing" class="hover:text-white transition">Pricing (SLE)</a></li>
+              <li><a href="#hero-audit" class="hover:text-white transition">Free Campaign Audit</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold text-white mb-3.5">Company</h4>
+            <ul class="space-y-2.5">
+              <li><a href="#" class="hover:text-white transition">About PulseReach</a></li>
+              <li><a href="#" class="hover:text-white transition">Data &amp; Privacy</a></li>
+              <li><a href="#" class="hover:text-white transition">Terms of Service</a></li>
+              <li><a href="#" class="hover:text-white transition">Support</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+        <p>© 2026 PulseReach. All pricing and projections displayed in Sierra Leonean Leones (Le / SLE).</p>
+        <div class="flex items-center gap-5">
+          <a href="#" class="hover:text-stone-300 transition">X / Twitter</a>
+          <a href="#" class="hover:text-stone-300 transition">LinkedIn</a>
+          <a href="#" class="hover:text-stone-300 transition">Status</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       INTERACTIVE JAVASCRIPT
+       ====================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // --------------------------------------------------------------------
+      // 1. Toast Notification Helper
+      // --------------------------------------------------------------------
+      const toastContainer = document.getElementById('toast-container');
+      const toastMessage = document.getElementById('toast-message');
+      let toastTimeout = null;
+
+      function showToast(message) {
+        toastMessage.textContent = message;
+        toastContainer.classList.remove('hidden');
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastContainer.classList.add('hidden');
+        }, 3800);
+      }
+
+      // Helper to format Sierra Leonean Leones (Le)
+      function formatLe(amount, includeDecimals = false) {
+        const num = Number(amount) || 0;
+        const formatted = num.toLocaleString('en-US', {
+          minimumFractionDigits: includeDecimals ? 2 : 0,
+          maximumFractionDigits: includeDecimals ? 2 : 0,
+        });
+        return `Le ${formatted}`;
+      }
+
+      // --------------------------------------------------------------------
+      // 2. Mobile Navigation Menu Toggle
+      // --------------------------------------------------------------------
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', !isHidden);
+        iconOpen.classList.toggle('hidden', isHidden);
+        iconClose.classList.toggle('hidden', !isHidden);
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+        });
+      });
+
+      // --------------------------------------------------------------------
+      // 3. Hero Interactive Campaign Channel Switcher (Leones)
+      // --------------------------------------------------------------------
+      const channelData = {
+        social: {
+          title: 'Paid Social Attribution',
+          roas: '4.8x',
+          roasDelta: '+24.5% vs last wk',
+          ctr: '3.92%',
+          ctrDelta: '+0.84% lift',
+          conv: '+38%',
+          revTotal: 'Le 148,500 / wk',
+          bars: [48, 62, 55, 74, 82, 91, 100],
+          insight: '✨ AI Auto-Rule: Shifted +Le 1,200 to Freetown Lookalike Set (4.8x ROAS).'
+        },
+        search: {
+          title: 'High-Intent Paid Search',
+          roas: '6.1x',
+          roasDelta: '+19.2% vs last wk',
+          ctr: '7.45%',
+          ctrDelta: '+1.60% lift',
+          conv: '+44%',
+          revTotal: 'Le 192,400 / wk',
+          bars: [60, 68, 72, 79, 85, 88, 96],
+          insight: '✨ AI Auto-Rule: Increased bid cap +12% on high-intent service keywords.'
+        },
+        messaging: {
+          title: 'SMS, WhatsApp & Email Flows',
+          roas: '11.4x',
+          roasDelta: '+31.0% vs last wk',
+          ctr: '5.18%',
+          ctrDelta: '+1.15% lift',
+          conv: '+52%',
+          revTotal: 'Le 86,250 / wk',
+          bars: [40, 52, 78, 64, 90, 84, 95],
+          insight: '✨ AI Auto-Rule: Sent follow-up bundle offer to 1,250 recent inquiries.'
+        }
+      };
+
+      const channelButtons = document.querySelectorAll('.channel-btn');
+      channelButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-channel');
+          const data = channelData[key];
+          if (!data) return;
+
+          channelButtons.forEach((b) => {
+            b.classList.remove('bg-amber-600', 'text-white', 'shadow-sm');
+            b.classList.add('text-stone-300');
+          });
+          btn.classList.add('bg-amber-600', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-stone-300');
+
+          document.getElementById('channel-title').textContent = data.title;
+          document.getElementById('metric-roas').textContent = data.roas;
+          document.getElementById('metric-roas-delta').textContent = data.roasDelta;
+          document.getElementById('metric-ctr').textContent = data.ctr;
+          document.getElementById('metric-ctr-delta').textContent = data.ctrDelta;
+          document.getElementById('metric-conv').textContent = data.conv;
+          document.getElementById('metric-rev-total').textContent = data.revTotal;
+          document.getElementById('ai-insight-text').textContent = data.insight;
+
+          data.bars.forEach((pct, index) => {
+            const barEl = document.getElementById(`bar-${index}`);
+            if (barEl) barEl.style.height = `${pct}%`;
+          });
+        });
+      });
+
+      // --------------------------------------------------------------------
+      // 4. Interactive ROI Calculator (SLE)
+      // --------------------------------------------------------------------
+      const spendSlider = document.getElementById('spend-slider');
+      const convSlider = document.getElementById('conv-slider');
+      const spendDisplay = document.getElementById('spend-display');
+      const convDisplay = document.getElementById('conv-display');
+      const projectedLift = document.getElementById('projected-lift');
+      const projectedLeads = document.getElementById('projected-leads');
+      const leadsDelta = document.getElementById('leads-delta');
+      const projectedRoas = document.getElementById('projected-roas');
+
+      function recalculateROI() {
+        const spend = Number(spendSlider.value);
+        const convRate = Number(convSlider.value) / 100;
+
+        spendDisplay.textContent = formatLe(spend);
+        convDisplay.textContent = `${Number(convSlider.value).toFixed(1)}%`;
+
+        // Model in SLE: Le 18 avg CPC, Le 650 avg order/lead value, +34% conversion lift
+        const avgCpcLe = 18;
+        const avgValueLe = 650;
+        const liftMultiplier = 1.34;
+
+        const clicks = spend / avgCpcLe;
+        const baselineLeads = Math.round(clicks * convRate);
+        const boostedLeads = Math.round(baselineLeads * liftMultiplier);
+        const extraLeads = Math.max(1, boostedLeads - baselineLeads);
+
+        const baselineRev = baselineLeads * avgValueLe;
+        const boostedRev = boostedLeads * avgValueLe;
+        const revLift = Math.max(avgValueLe, boostedRev - baselineRev);
+        const newRoas = (boostedRev / spend).toFixed(2);
+
+        projectedLift.textContent = `+${formatLe(revLift)}`;
+        projectedLeads.textContent = `${boostedLeads.toLocaleString()} leads`;
+        leadsDelta.textContent = `+${extraLeads.toLocaleString()} extra/mo`;
+        projectedRoas.textContent = `${newRoas}x`;
+      }
+
+      spendSlider.addEventListener('input', recalculateROI);
+      convSlider.addEventListener('input', recalculateROI);
+      recalculateROI();
+
+      // --------------------------------------------------------------------
+      // 5. Pricing Monthly / Annual Billing Toggle (20% Discount in Leones)
+      // --------------------------------------------------------------------
+      const monthlyBtn = document.getElementById('bill-monthly-btn');
+      const annualBtn = document.getElementById('bill-annual-btn');
+      const priceAmounts = document.querySelectorAll('.price-amount');
+      const billingSubtexts = document.querySelectorAll('.billing-subtext');
+
+      function setBillingPeriod(period) {
+        const isAnnual = period === 'annual';
+
+        if (isAnnual) {
+          annualBtn.classList.add('bg-white', 'text-stone-900', 'shadow-sm');
+          annualBtn.classList.remove('text-stone-600');
+          monthlyBtn.classList.remove('bg-white', 'text-stone-900', 'shadow-sm');
+          monthlyBtn.classList.add('text-stone-600');
+        } else {
+          monthlyBtn.classList.add('bg-white', 'text-stone-900', 'shadow-sm');
+          monthlyBtn.classList.remove('text-stone-600');
+          annualBtn.classList.remove('bg-white', 'text-stone-900', 'shadow-sm');
+          annualBtn.classList.add('text-stone-600');
+        }
+
+        priceAmounts.forEach((el) => {
+          const raw = isAnnual ? el.getAttribute('data-annual') : el.getAttribute('data-monthly');
+          el.textContent = `Le ${raw}`;
+        });
+
+        billingSubtexts.forEach((el) => {
+          el.textContent = isAnnual
+            ? 'Billed annually in Leones (20% savings applied)'
+            : 'Billed monthly in Leones (SLE)';
+        });
+      }
+
+      monthlyBtn.addEventListener('click', () => setBillingPeriod('monthly'));
+      annualBtn.addEventListener('click', () => setBillingPeriod('annual'));
+
+      // --------------------------------------------------------------------
+      // 6. Form Submissions & Plan Selection Feedback
+      // --------------------------------------------------------------------
+      document.getElementById('audit-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const emailInput = document.getElementById('audit-email');
+        if (emailInput.value.trim()) {
+          showToast(`Free SLE Growth Audit queued for ${emailInput.value.trim()}!`);
+          emailInput.value = '';
+        }
+      });
+
+      document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const emailInput = document.getElementById('newsletter-email');
+        if (emailInput.value.trim()) {
+          showToast(`Subscribed ${emailInput.value.trim()} to PulseReach weekly notes.`);
+          emailInput.value = '';
+        }
+      });
+
+      document.querySelectorAll('.select-plan-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const plan = btn.getAttribute('data-plan');
+          const isAnnual = annualBtn.classList.contains('bg-white');
+          showToast(`Starting 14-day trial on PulseReach ${plan} (${isAnnual ? 'Annual SLE' : 'Monthly SLE'}).`);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
